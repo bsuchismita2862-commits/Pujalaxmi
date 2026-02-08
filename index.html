@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Propose Day ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Italian handwritten font -->
+<link href="https://fonts.googleapis.com/css2?family=Italianno&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  background: radial-gradient(circle, #f7e7c4, #e3caa5);
+}
+
+/* Page system */
+.page {
+  display: none;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+.page.active {
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  padding: 12px 28px;
+  font-size: 18px;
+  border-radius: 25px;
+  border: none;
+  background: #c0392b;
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+/* PAGE 1 */
+#page1 img {
+  width: 260px;
+}
+#page1 h1 {
+  color: #8b0000;
+}
+
+/* PAGE 2 */
+.question {
+  font-size: 22px;
+  color: #5a1a01;
+}
+
+/* VINTAGE LETTER */
+.letter {
+  position: relative;
+  background: #f6e3b4;
+  padding: 35px;
+  max-width: 650px;
+  font-family: 'Italianno', cursive;
+  font-size: 26px;
+  line-height: 1.6;
+  color: #3b240b;
+  box-shadow: 0 0 40px rgba(0,0,0,0.4);
+  animation: fadeIn 2s ease;
+}
+
+/* Burnt edges effect */
+.letter::before {
+  content: "";
+  position: absolute;
+  inset: -15px;
+  background: radial-gradient(circle at edges,
+    rgba(60,30,10,0.7),
+    transparent 70%);
+  filter: blur(12px);
+  z-index: -1;
+  animation: burn 3s ease-in-out infinite alternate;
+}
+
+@keyframes burn {
+  from { opacity: 0.5; }
+  to { opacity: 0.9; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <img src="img.png">
+  <h1>Happy Propose Day My Love ❤️</h1>
+  <p>kichi pacharibi darling 🙈 💍</p>
+  <button onclick="nextPage(2)">Tap to continue 💖</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="question">
+    will u be mine forever 🥺 💕
+  </div>
+  <button onclick="nextPage(3)">YES 😍</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <div class="letter" id="letterText"></div>
+</div>
+
+<script>
+function nextPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + n).classList.add('active');
+
+  if (n === 3) startTyping();
+}
+
+const letter = `My raj❤️,
+mu tumaku paiki mo life re sabu khusi paichi
+thank u my dear husband 💖
+I love u so much 🥰💖
+I don’t want to imagine a life without you.
+ I want to grow old with you, or "In you, I found my forever
+ Let's say yes to each other and never let the word 
+'no' come between us again
+. I have deep-dived into this love with you
+do you feel the same way
+— Yours,wife`;
+
+let i = 0;
+function startTyping() {
+  const el = document.getElementById("letterText");
+  el.innerHTML = "";
+  function type() {
+    if (i < letter.length) {
+      el.innerHTML += letter.charAt(i);
+      i++;
+      setTimeout(type, 45);
+    }
+  }
+  type();
+}
+</script>
+
+</body>
+</html>
